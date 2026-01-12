@@ -16,13 +16,13 @@ func main() {
 		fmt.Println(error)
 	}
 
-	todo.DisplayTodo()
+	error = util.SaveData(todo)
 
-	error = todo.SaveTodo()
+	todoText, error = model.Read()
 
 	if error != nil {
 		fmt.Println(error)
-	} else {
-		fmt.Println("Todo saved successfully")
 	}
+
+	fmt.Println("Todo from file: " + todoText)
 }
