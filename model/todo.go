@@ -23,25 +23,47 @@ func (todo *Todo) Display() {
 }
 
 func (todo *Todo) Save() error {
-	data, error := json.Marshal(todo)
+	todoSlice, error := read()
 
 	if error != nil {
 		return error
 	}
 
+	todoSlice = append(todoSlice, *todo)
+
+	data, error := json.Marshal(todoSlice)
+
 	return os.WriteFile("data/todo.json", data, 0644)
 }
 
-func Read() (string, error) {
-	var todo Todo
+func read() ([]Todo, error) {
+	var todo []Todo
 
-	jsonData, error := os.ReadFile("data/todo.json")
+	byteTodo, error := os.ReadFile("data/todo.json")
 
 	if error != nil {
-		return "", error
+		return nil, error
 	}
 
-	json.Unmarshal(jsonData, &todo)
+	json.Unmarshal(byteTodo, &todo)
 
-	return todo.Text, nil
+	return todo, nil
+}
+
+func Read() ([]Todo, error) {
+	var todo []Todo
+
+	byteTodo, error := os.ReadFile("data/todo.json")
+
+	if error != nil {
+		return nil, error
+	}
+
+	error = json.Unmarshal(byteTodo, &todo)
+
+	if error != nil {
+		return nil, error
+	}
+
+	return todo, nil
 }
